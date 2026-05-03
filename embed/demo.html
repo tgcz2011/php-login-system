@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嵌入示例 - PHP Login System</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .embed-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .embed-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .embed-section h3 {
+            color: #666;
+            margin: 20px 0 10px 0;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #f8f8f2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4a90e2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+        }
+
+        .demo-container {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .responsive-demo {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .method-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .method-card h4 {
+            margin: 0 0 10px 0;
+            color: #4a90e2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 PHP登录系统 - 组件嵌入示例</h1>
+
+        <div class="embed-section">
+            <h2><i class="fas fa-code"></i> 嵌入方式一：iframe嵌入</h2>
+
+            <h3>基础用法</h3>
+            <pre><code>&lt;iframe
+    src="http://your-domain.com/embed/widget.php"
+    width="100%"
+    height="600"
+    frameborder="0"
+    allowtransparency="true"
+&gt;&lt;/iframe&gt;</code></pre>
+
+            <h3>带认证令牌</h3>
+            <pre><code>&lt;iframe
+    src="http://your-domain.com/embed/widget.php?token=YOUR_AUTH_TOKEN"
+    width="100%"
+    height="600"
+    frameborder="0"
+&gt;&lt;/iframe&gt;</code></pre>
+
+            <div class="demo-container">
+                <h4>演示预览：</h4>
+                <iframe
+                    src="embed/widget.php"
+                    class="responsive-demo"
+                    frameborder="0"
+                    title="会员中心组件"
+                ></iframe>
+            </div>
+        </div>
+
+        <div class="embed-section">
+            <h2><i class="fas fa-puzzle-piece"></i> 嵌入方式二：JavaScript组件</h2>
+
+            <h3>方法1：动态加载组件</h3>
+            <pre><code>&lt;div id="login-widget"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(function() {
+    var script = document.createElement('script');
+    script.src = 'http://your-domain.com/embed/loader.js';
+    script.onload = function() {
+        LoginWidget.init({
+            container: '#login-widget',
+            apiBase: 'http://your-domain.com/api/v1',
+            theme: 'light',
+            features: ['checkin', 'level', 'points', 'vip']
+        });
+    };
+    document.head.appendChild(script);
+})();
+&lt;/script&gt;</code></pre>
+
+            <h3>方法2：直接API调用</h3>
+            <pre><code>// 获取签到状态
+fetch('http://your-domain.com/api/v1/checkin/status', {
+    headers: {
+        'Authorization': 'Bearer YOUR_AUTH_TOKEN',
+        'Content-Type': 'application/json'
+    }
+})
+.then(response => response.json())
+.then(data => {
+    if (data.success) {
+        console.log('签到状态:', data.data);
+    }
+});
+
+// 执行签到
+fetch('http://your-domain.com/api/v1/checkin/daily', {
+    method: 'POST',
+    headers: {
+        'Authorization': 'Bearer YOUR_AUTH_TOKEN',
+        'Content-Type': 'application/json'
+    }
+})
+.then(response => response.json())
+.then(data => {
+    if (data.success) {
+        alert('签到成功！获得 ' + data.data.points + ' 积分');
+    }
+});</code></pre>
+        </div>
+
+        <div class="embed-section">
+            <h2><i class="fas fa-plug"></i> 嵌入方式三：RESTful API</h2>
+
+            <div class="method-card">
+                <h4>📋 获取用户信息</h4>
+                <p><strong>GET</strong> <code>/api/v1/user/profile</code></p>
+                <p>Headers: <code>Authorization: Bearer {token}</code></p>
+            </div>
+
+            <div class="method-card">
+                <h4>✅ 用户签到</h4>
+                <p><strong>POST</strong> <code>/api/v1/checkin/daily</code></p>
+                <p>Headers: <code>Authorization: Bearer {token}</code></p>
+            </div>
+
+            <div class="method-card">
+                <h4>💰 获取积分余额</h4>
+                <p><strong>GET</strong> <code>/api/v1/points/balance</code></p>
+                <p>Headers: <code>Authorization: Bearer {token}</code></p>
+            </div>
+
+            <div class="method-card">
+                <h4>👑 VIP套餐列表</h4>
+                <p><strong>GET</strong> <code>/api/v1/vip/packages</code></p>
+                <p>公开接口，无需认证</p>
+            </div>
+        </div>
+
+        <div class="embed-section">
+            <h2><i class="fas fa-rocket"></i> 快速开始</h2>
+
+            <p>1. 首先通过API登录获取认证令牌：</p>
+            <pre><code>POST /api/v1/auth/login
+Content-Type: application/json
+
+{
+    "login": "user@example.com",
+    "password": "your_password"
+}</code></pre>
+
+            <p>2. 响应将包含 <code>token</code> 字段：</p>
+            <pre><code>{
+    "success": true,
+    "token": "abc123...",
+    "user": {
+        "id": 1,
+        "username": "testuser",
+        "email": "user@example.com"
+    }
+}</code></pre>
+
+            <p>3. 在后续请求中携带令牌：</p>
+            <pre><code>Authorization: Bearer abc123...</code></pre>
+
+            <div style="margin-top: 20px;">
+                <a href="embed/widget.php" class="btn" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> 查看组件演示
+                </a>
+                <a href="api/index.php" class="btn" target="_blank">
+                    <i class="fas fa-database"></i> API文档
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
